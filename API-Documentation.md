@@ -41,8 +41,8 @@ In cases where multiple user authorization levels are mentioned it relates to wh
 
 | Method | Endpoint                        | Function          | Authorization |
 |--------|---------------------------------|-------------------|---------------|
-| GET    | /adventures?<params>            | Adventures Search | Visitor       |
-| POST   | /adventures                     | Add Adventure     | Visitor       |
+| GET    | /adventures/?:params:           | Adventures Search | Visitor       |
+| POST   | /adventures/                    | Add Adventure     | Visitor       |
 | GET    | /adventures/:advID:/            | Get Adventure     | Visitor       |
 | PUT    | /adventures/:advID:/            | Edit Adventure    | User / Admin  |
 | DELETE | /adventures/:advID:/            | Delete Adventure  | User / Admin  |
