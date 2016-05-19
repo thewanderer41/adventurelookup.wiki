@@ -28,10 +28,10 @@ All endpoints follow the guidelines for a semantic web, with a verb (*GET, POST,
 | Method | Endpoint                        | Function          | Authorization |
 |--------|---------------------------------|-------------------|---------------|
 | GET    | /adventures?<params>            | Adventures Search | Visitor       |
-| GET    | /adventures/<advID>/            | Get Adventure     | Visitor       |
 | POST   | /adventures                     | Add Adventure     | Visitor       |
-| PUT    | /adventures/<advID>/            | Edit Adventure    | Visitor       |
-| DELETE | /adventures/<advID>/            | Delete Adventure  | Visitor       |
+| GET    | /adventures/:advID:/            | Get Adventure     | Visitor       |
+| PUT    | /adventures/:advID:/            | Edit Adventure    | Visitor       |
+| DELETE | /adventures/:advID:/            | Delete Adventure  | Visitor       |
 
 Possible adventure search parameters:
 
