@@ -4,7 +4,7 @@ Welcome to the Adventure Lookup wiki. Before looking further make sure you have 
 
 A good place to start is the video that started this all: https://www.youtube.com/watch?v=PIyLvicSu78
 
-More information and plenty of discussion can be found on [reddit](https://www.reddit.com/r/AdventureLookup/) and on [discord](https://discord.gg/0111UjFmfsOzDqan7).
+More information and plenty of discussion can be found on [reddit](https://www.reddit.com/r/AdventureLookup/) and [discord](https://discord.gg/0111UjFmfsOzDqan7).
 
 ## Getting Involved
 
