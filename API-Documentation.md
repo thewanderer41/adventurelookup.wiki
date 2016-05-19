@@ -14,14 +14,28 @@ This is a preliminary proposal based on http://pastebin.com/5quWjita and is inte
 
 All endpoints follow the guidelines for a semantic web, with a verb (*GET, POST, PUT, DELETE*) and a URL. *GET* and *PUT* requests are idempotent (meaning they can be repeated with the same result) while *POST* and *DELETE* are not.
 
+The endpoints also assume a fully front-end powered interface with pure JSON API endpoints except for the initial requests. As such, no endpoints describe page displays except for the initial visits (frontpage, admin panel).
+
+In cases where multiple user authorization levels are mentioned it relates to whether you are editing things you have ownership over (your own user, your own added adventures, etc.) or other peoples things.
+
 ### Basic pages
 
 | Method | Endpoint                        | Function        | Authorization |
 |--------|---------------------------------|-----------------|---------------|
-| GET    | /                               | Home            | Visitor       |
-| GET    | /manage                         | Admin Panel     | Administrator |
-| POST   | /login                          | Login action    | User          |
-| POST   | /logout                         | Logout action   | User          |
+| GET    | /                               | Frontpage       | Visitor       |
+| GET    | /manage/                        | Admin Panel     | Administrator |
+
+### User management
+
+| Method | Endpoint                        | Function        | Authorization |
+|--------|---------------------------------|-----------------|---------------|
+| GET    | /users/                         | List users      | User          |
+| POST   | /users/login/                   | Login action    | User          |
+| POST   | /users/logout/                  | Logout action   | User          |
+| POST   | /users/register/                | Create new user | Visitor       |
+| GET    | /users/:userID:/                | Get user        | User          |
+| PUT    | /users/:userID:/                | Update user     | User / Admin  |
+| DELETE | /users/:userID:/                | Delete user     | User / Admin  |
 
 ### Adventures
 
@@ -30,8 +44,8 @@ All endpoints follow the guidelines for a semantic web, with a verb (*GET, POST,
 | GET    | /adventures?<params>            | Adventures Search | Visitor       |
 | POST   | /adventures                     | Add Adventure     | Visitor       |
 | GET    | /adventures/:advID:/            | Get Adventure     | Visitor       |
-| PUT    | /adventures/:advID:/            | Edit Adventure    | Visitor       |
-| DELETE | /adventures/:advID:/            | Delete Adventure  | Visitor       |
+| PUT    | /adventures/:advID:/            | Edit Adventure    | User / Admin  |
+| DELETE | /adventures/:advID:/            | Delete Adventure  | User / Admin  |
 
 Possible adventure search parameters:
 
@@ -41,5 +55,18 @@ Possible adventure search parameters:
 - **publisher**: Limit to specific publisher (hardcoded list?)
 - **edition**: Limit search to a specific D&D Edition
 - **setting**: Limit search to a specific setting (hardcoded list?)
-- **pub_xxx**: Limit to adventures published in the specific year (and maybe month and/or date)
+- **pub_year/month**: Limit to adventures published in the specific year (optionally specific month as well)
 - **level**: Limit to adventures where *level* is within the minlvl / maxlvl for the adventure.
+- **maxlvl/minlvl**: Limit to adventures that have an exact maxlvl and/or minlvl.
+- **sessions**: Expected number of sessions to complete (on average).
+- **hours**: Expected number of hours to complete (on average).
+- **maps**: Limit search to adventures with maps
+- **art**: Limit search to adventures with art
+- **artist**: Search for artist names containing *value*
+- **rating**: Limit search to adventures with minimum rating *value*
+- **alignment**: Limit adventures to those where PCs are expected to be of alignment *value*
+- **locale**: Limit to adventures within this locale *value* (ie. Underdark, Urban, Cave, etc.)
+- **magic**: Limit to adventures that match this *value* (ie. High Magic, Low Magic, No Magic)
+- **series**: Limit to adventures that are part of a series
+- **theme**: Limit to adventures with a specific theme (Haunted, Mystery, Exploration, etc.)
+- **pctemplates**:: Limit to adventures that has pre-made player characters
